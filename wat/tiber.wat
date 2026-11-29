@@ -192,6 +192,80 @@
     (local.get $pus_tow_y_gre)
   )
 
+  (func $tiber_spike
+
+    ;; inputs
+    (param $val_gre i32)
+
+    ;; outputs
+    (result i32 i32)
+
+    ;; variables
+    (local $pus_tow_x_gre i32)
+    (local $pus_tow_y_gre i32)
+    (local $ran i32)
+    (local $mid_a i32)
+    (local $mid_b i32)
+
+    ;; function
+
+    (local.set $ran
+      (i32.and
+        (call $rando_trixo)
+        (i32.const 1)
+      )
+    )
+
+    local.get $val_gre
+    i32.popcnt
+    i32.const 1
+    i32.eq
+    (if
+      (then
+
+        local.get $val_gre
+        i32.const 1
+        i32.sub
+        local.set $val_gre
+
+        local.get $val_gre
+        i32.const 1
+        i32.shr_u
+        local.set $mid_a
+
+        local.get $val_gre
+        local.get $mid_a
+        i32.xor
+        local.set $mid_b
+
+      )
+      (else
+
+        i32.const 0
+        local.set $mid_a
+
+        i32.const 0
+        local.set $mid_b
+
+      )
+    )
+
+    local.get $ran
+    (if
+      (then
+        local.get $mid_b
+        local.set $pus_tow_y_gre
+      )
+      (else
+        local.get $mid_b
+        local.set $pus_tow_x_gre
+      )
+    )
+
+    (local.get $pus_tow_x_gre)
+    (local.get $pus_tow_y_gre)
+  )
+
   ;; red channel in 8 bits
   (func $mask_val_red (param $index i32) (result i32)
     (i32.and
