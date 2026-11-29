@@ -309,6 +309,71 @@
     local.get $mid
   )
 
+  (func $tiber_hills
+
+    ;; inputs
+    (param $a_red i32)
+    (param $b_red i32)
+
+    ;; outputs
+    (result i32 i32 i32 i32)
+
+    ;; variables
+    (local $mid i32)
+    (local $ran i32)
+
+    ;; function
+
+    local.get $a_red
+    local.get $b_red
+    i32.eq
+    (if (result i32 i32 i32 i32)
+      (then
+
+        i32.const 0
+        i32.const 0
+
+        i32.const 0
+        i32.const 0
+      )
+      (else
+
+        local.get $a_red
+        local.get $b_red
+        i32.gt_u
+        (if (result i32 i32 i32 i32)
+
+          (then
+
+            local.get $a_red
+            local.get $b_red
+            i32.sub
+            local.set $mid
+
+            local.get $mid
+            i32.const 0
+
+            i32.const 0
+            local.get $mid
+          )
+          (else
+
+            local.get $b_red
+            local.get $a_red
+            i32.sub
+            local.set $mid
+
+            i32.const 0
+            local.get $mid
+
+            local.get $mid
+            i32.const 0
+          )
+        )
+      )
+    )
+  )
+
   ;; red channel in 8 bits
   (func $mask_val_red (param $index i32) (result i32)
     (i32.and
