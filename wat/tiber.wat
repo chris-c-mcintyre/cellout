@@ -1480,6 +1480,106 @@
       )
     )
 
+    ;; tiber_hills
+
+    (global.get $globo_force_flags_tiber_hills)
+    (if
+      (then
+
+        ;; upp
+
+        local.get $upp_lef_red
+        local.get $upp_rig_red
+
+        call $tiber_hills
+
+        local.get $upp_lef_gre_res_pus_x
+        i32.add
+        local.set $upp_lef_gre_res_pus_x
+
+        local.get $upp_rig_gre_res_pus_x
+        i32.add
+        local.set $upp_rig_gre_res_pus_x
+
+        local.get $upp_lef_gre_pul_tow_x
+        i32.add
+        local.set $upp_lef_gre_pul_tow_x
+
+        local.get $upp_rig_gre_pul_tow_x
+        i32.add
+        local.set $upp_rig_gre_pul_tow_x
+
+        ;; dow
+
+        local.get $dow_lef_red
+        local.get $dow_rig_red
+
+        call $tiber_hills
+
+        local.get $dow_lef_gre_res_pus_x
+        i32.add
+        local.set $dow_lef_gre_res_pus_x
+
+        local.get $dow_rig_gre_res_pus_x
+        i32.add
+        local.set $dow_rig_gre_res_pus_x
+
+        local.get $dow_lef_gre_pul_tow_x
+        i32.add
+        local.set $dow_lef_gre_pul_tow_x
+
+        local.get $dow_rig_gre_pul_tow_x
+        i32.add
+        local.set $dow_rig_gre_pul_tow_x
+
+        ;; lef
+
+        local.get $upp_lef_red
+        local.get $dow_lef_red
+
+        call $tiber_hills
+
+        local.get $upp_lef_gre_res_pus_y
+        i32.add
+        local.set $upp_lef_gre_res_pus_y
+
+        local.get $dow_lef_gre_res_pus_y
+        i32.add
+        local.set $dow_lef_gre_res_pus_y
+
+        local.get $upp_lef_gre_pul_tow_y
+        i32.add
+        local.set $upp_lef_gre_pul_tow_y
+
+        local.get $dow_lef_gre_pul_tow_y
+        i32.add
+        local.set $dow_lef_gre_pul_tow_y
+
+        ;; rig
+
+        local.get $upp_rig_red
+        local.get $dow_rig_red
+
+        call $tiber_hills
+
+        local.get $upp_rig_gre_res_pus_y
+        i32.add
+        local.set $upp_rig_gre_res_pus_y
+
+        local.get $dow_rig_gre_res_pus_y
+        i32.add
+        local.set $dow_rig_gre_res_pus_y
+
+        local.get $upp_rig_gre_pul_tow_y
+        i32.add
+        local.set $upp_rig_gre_pul_tow_y
+
+        local.get $dow_rig_gre_pul_tow_y
+        i32.add
+        local.set $dow_rig_gre_pul_tow_y
+      )
+    )
+
     ;; function : force : solve
 
     ;; alp
