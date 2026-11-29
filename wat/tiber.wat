@@ -26,6 +26,10 @@
 
   ;; module global variables
 
+  (global $globo_rando_state (mut i32) (i32.const 1))
+  (func (export "globo_get_rando_state") (result i32) (global.get $globo_rando_state))
+  (func (export "globo_set_rando_state") (param i32) (global.set $globo_rando_state (local.get 0)))
+
   ;; module functions
 
   (func $tiber_grows
