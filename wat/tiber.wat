@@ -20,6 +20,10 @@
   (func (export "globo_get_force_flags_tiber_water") (result i32) (global.get $globo_force_flags_tiber_water))
   (func (export "globo_set_force_flags_tiber_water") (param i32) (global.set $globo_force_flags_tiber_water (local.get 0)))
 
+  (global $globo_force_flags_tiber_hills (mut i32) (i32.const 1))
+  (func (export "globo_get_force_flags_tiber_hills") (result i32) (global.get $globo_force_flags_tiber_hills))
+  (func (export "globo_set_force_flags_tiber_hills") (param i32) (global.set $globo_force_flags_tiber_hills (local.get 0)))
+
   ;; module global variables
 
   ;; module functions
