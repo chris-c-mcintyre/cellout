@@ -1240,6 +1240,70 @@
       )
     )
 
+    ;; tiber_spike
+
+    (global.get $globo_force_flags_tiber_spike)
+    (if
+      (then
+
+        ;; upp_lef
+
+        local.get $upp_lef_gre
+
+        call $tiber_spike
+
+        local.get $upp_lef_gre_pus_awa_x
+        i32.add
+        local.set $upp_lef_gre_pus_awa_x
+
+        local.get $upp_lef_gre_pus_awa_y
+        i32.add
+        local.set $upp_lef_gre_pus_awa_y
+
+        ;; upp_rig
+
+        local.get $upp_rig_gre
+
+        call $tiber_spike
+
+        local.get $upp_rig_gre_pus_awa_x
+        i32.add
+        local.set $upp_rig_gre_pus_awa_x
+
+        local.get $upp_rig_gre_pus_awa_y
+        i32.add
+        local.set $upp_rig_gre_pus_awa_y
+
+        ;; dow_lef
+
+        local.get $dow_lef_gre
+
+        call $tiber_spike
+
+        local.get $dow_lef_gre_pus_awa_x
+        i32.add
+        local.set $dow_lef_gre_pus_awa_x
+
+        local.get $dow_lef_gre_pus_awa_y
+        i32.add
+        local.set $dow_lef_gre_pus_awa_y
+
+        ;; dow_rig
+
+        local.get $dow_rig_gre
+
+        call $tiber_spike
+
+        local.get $dow_rig_gre_pus_awa_x
+        i32.add
+        local.set $dow_rig_gre_pus_awa_x
+
+        local.get $dow_rig_gre_pus_awa_y
+        i32.add
+        local.set $dow_rig_gre_pus_awa_y
+      )
+    )
+
     ;; function : force : solve
 
     ;; alp
