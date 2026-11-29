@@ -274,6 +274,41 @@
     (local.get $pus_tow_y_gre)
   )
 
+  (func $tiber_water
+
+    ;; inputs
+    (param $blu i32)
+    (param $red i32)
+
+    ;; outputs
+    (result i32 i32)
+
+    ;; variables
+    (local $mid i32)
+
+    ;; function
+    local.get $red
+    local.get $blu
+    i32.ge_u
+    (if
+      (then
+
+        i32.const 0
+        local.set $mid
+      )
+      (else
+
+        local.get $blu
+        local.get $red
+        i32.sub
+        local.set $mid
+      )
+    )
+
+    local.get $mid
+    local.get $mid
+  )
+
   ;; red channel in 8 bits
   (func $mask_val_red (param $index i32) (result i32)
     (i32.and
