@@ -378,6 +378,50 @@
     )
   )
 
+  ;; get pseudorandom 32-bit value
+  (func $rando_trixo (result i32)
+
+    ;; https://en.wikipedia.org/wiki/Xorshift
+
+    (local $local_rando_state i32)
+
+    (local.set $local_rando_state (global.get $globo_rando_state))
+
+    (local.set $local_rando_state
+      (i32.xor
+        (local.get $local_rando_state)
+        (i32.shl
+          (local.get $local_rando_state)
+          (i32.const 13)
+        )
+      )
+    )
+
+    (local.set $local_rando_state
+      (i32.xor
+        (local.get $local_rando_state)
+        (i32.shr_u
+          (local.get $local_rando_state)
+          (i32.const 17)
+        )
+      )
+    )
+
+    (local.set $local_rando_state
+      (i32.xor
+        (local.get $local_rando_state)
+        (i32.shl
+          (local.get $local_rando_state)
+          (i32.const 5)
+        )
+      )
+    )
+
+    (global.set $globo_rando_state (local.get $local_rando_state))
+
+    (local.get $local_rando_state)
+  )
+
   ;; red channel in 8 bits
   (func $mask_val_red (param $index i32) (result i32)
     (i32.and
