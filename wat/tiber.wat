@@ -422,6 +422,76 @@
     (local.get $local_rando_state)
   )
 
+  ;; index of maximum of two integers
+  (func $i32_max_val_ind (param i32 i32) (result i32)
+
+    local.get 0
+    local.get 1
+    i32.lt_u
+  )
+
+  ;; value of maximum of two integers
+  (func $i32_max_val_int (param i32 i32) (result i32)
+
+    local.get 0
+    local.get 1
+    i32.lt_u
+    (if (result i32) (then local.get 1) (else local.get 0))
+  )
+
+  ;; index, value of maximum of two integers
+  (func $i32_max_val_ind_int (param i32 i32) (result i32 i32)
+
+    local.get 0
+    local.get 1
+    i32.lt_u
+    (if (result i32 i32) (then i32.const 1 local.get 1) (else i32.const 0 local.get 0))
+  )
+
+  ;; value, index of maximum of two integers
+  (func $i32_max_val_int_ind (param i32 i32) (result i32 i32)
+
+    local.get 0
+    local.get 1
+    i32.lt_u
+    (if (result i32 i32) (then local.get 1 i32.const 1) (else local.get 0 i32.const 0))
+  )
+
+  ;; index of minimum of two integers
+  (func $i32_min_val_ind (param i32 i32) (result i32)
+
+    local.get 0
+    local.get 1
+    i32.gt_u
+  )
+
+  ;; value of minimum of two integers
+  (func $i32_min_val_int (param i32 i32) (result i32)
+
+    local.get 0
+    local.get 1
+    i32.gt_u
+    (if (result i32) (then local.get 1) (else local.get 0))
+  )
+
+  ;; index, value of minimum of two integers
+  (func $i32_min_val_ind_int (param i32 i32) (result i32 i32)
+
+    local.get 0
+    local.get 1
+    i32.gt_u
+    (if (result i32 i32) (then i32.const 1 local.get 1) (else i32.const 0 local.get 0))
+  )
+
+  ;; value, index of minimum of two integers
+  (func $i32_min_val_int_ind (param i32 i32) (result i32 i32)
+
+    local.get 0
+    local.get 1
+    i32.gt_u
+    (if (result i32 i32) (then local.get 1 i32.const 1) (else local.get 0 i32.const 0))
+  )
+
   ;; red channel in 8 bits
   (func $mask_val_red (param $index i32) (result i32)
     (i32.and
